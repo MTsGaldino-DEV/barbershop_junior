@@ -3,11 +3,12 @@ import path from "node:path";
 import type { Metadata } from "next";
 import { Mrs_Saint_Delafield } from "next/font/google";
 import Image from "next/image";
-import { ArrowUpRight, CalendarCheck, Crown, MapPin, Scissors, Sparkles, Ticket } from "lucide-react";
+import { ArrowUpRight, CalendarCheck, ChevronRight, Crown, Flame, MapPin, ReceiptText, Scissors, Sparkles, Ticket, X } from "lucide-react";
 import { HeroVideo } from "@/components/hero-video";
 import { InstagramIcon, WhatsappIcon } from "@/components/icons";
 import heroPoster from "@/public/images/junior-hero-poster.webp";
-import { AGENDA_URL, canPrefillWhatsapp, mapsQuery, site, whatsappUrl } from "@/lib/site";
+import { brl, catalogo, precoDe } from "@/lib/servicos";
+import { AGENDA_URL, mapsQuery, site, whatsappUrl } from "@/lib/site";
 
 /*
   Link da bio do Instagram da Barbershop Junior: só direciona. Coluna de celular (480px), o reels da barbearia
@@ -33,49 +34,37 @@ const hasHeroVideo = existsSync(path.join(process.cwd(), "public", HERO_VIDEO));
 const MSG_BIO = "Fala, Junior! Vim pelo Instagram e quero marcar um horário.";
 
 /*
-  A pessoa toca no que quer e a conversa já começa com contexto. O primeiro card (cortar hoje) vai direto
-  para a agenda, que mostra os horários livres; os outros abrem a conversa com a mensagem pronta.
+  A pessoa toca no que quer e a conversa já começa com contexto. Agendar o corte fica no card da agenda,
+  acima; aqui o destaque são os planos mensais (cliente fixo), e cada serviço abre o WhatsApp com a mensagem pronta.
 */
 const servicos = [
   {
-    icon: CalendarCheck,
-    titulo: "Quero cortar hoje",
-    sub: "Veja os horários livres e garanta o seu",
-    href: AGENDA_URL,
-    acao: "Ver horários",
-    whats: false,
+    icon: Ticket,
+    titulo: "Planos mensais",
+    sub: "Corte sempre em dia, com benefícios exclusivos para assinantes",
+    msg: "Fala, Junior! Vim pelo Instagram e quero saber como funcionam os planos mensais.",
+    acao: "Quero saber dos planos",
   },
   {
     icon: Scissors,
     titulo: "Corte personalizado",
     sub: "Degradê, social, texturizado",
-    href: whatsappUrl("Fala, Junior! Vim pelo Instagram e quero um corte personalizado. Posso mandar uma foto de referência?"),
+    msg: "Fala, Junior! Vim pelo Instagram e quero um corte personalizado. Posso mandar uma foto de referência?",
     acao: "Chamar",
-    whats: true,
   },
   {
     icon: Sparkles,
-    titulo: "Barba",
-    sub: "Desenho e acabamento",
-    href: whatsappUrl("Fala, Junior! Vim pelo Instagram e quero fazer a barba."),
+    titulo: "Barboterapia",
+    sub: "O ritual completo da barba",
+    msg: "Fala, Junior! Vim pelo Instagram e quero fazer a barboterapia.",
     acao: "Chamar",
-    whats: true,
   },
   {
     icon: Crown,
     titulo: "Corte + barba",
-    sub: "O visual completo",
-    href: whatsappUrl("Fala, Junior! Vim pelo Instagram e quero fazer corte e barba."),
+    sub: "Combo Supremo, o visual completo",
+    msg: "Fala, Junior! Vim pelo Instagram e quero fazer corte e barba.",
     acao: "Chamar",
-    whats: true,
-  },
-  {
-    icon: Ticket,
-    titulo: "Planos mensais",
-    sub: "Corte sempre em dia, com benefícios",
-    href: whatsappUrl("Fala, Junior! Vim pelo Instagram e quero saber como funcionam os planos mensais."),
-    acao: "Saber mais",
-    whats: true,
   },
 ];
 
@@ -87,11 +76,11 @@ const cuidados = [
   { titulo: "Barba com óleo todo dia", base: "Fios macios e sem coceira" },
 ];
 
-// Fontes públicas (Instagram, 13/12/2026). Seguidores mudam com o tempo: revisar de vez em quando.
+// O que ajuda a decidir: tempo de casa, agendar a qualquer hora e formação. Fontes: Instagram e agenda Cashbarber.
 const METRICAS_CONFIRMADAS = true;
 const metricas = [
   { valor: String(site.since), rotulo: "cortando desde" },
-  { valor: "3 mil", rotulo: "seguidores no Instagram" },
+  { valor: "24h", rotulo: "agenda online aberta" },
   { valor: "UK · PT", rotulo: "formação internacional" },
 ];
 
@@ -190,17 +179,17 @@ export default function Links() {
           >
             <span className="sr-only">Barbershop </span>Junior
           </h1>
-          <p className="mt-1 animate-[hero-rise_0.9s_ease-out_1.2s_both] text-center text-[0.7rem] font-semibold tracking-[0.3em] text-gold-soft uppercase motion-reduce:animate-none">
+          <p className="mt-1 animate-[hero-rise_0.9s_ease-out_2.4s_both] text-center text-[0.7rem] font-semibold tracking-[0.3em] text-gold-soft uppercase motion-reduce:animate-none">
             Barbearia · cortes personalizados
           </p>
-          <p className="mx-auto mt-3 flex animate-[hero-rise_0.9s_ease-out_1.4s_both] items-center gap-2 rounded-full bg-gold/10 px-4 py-2 text-[0.82rem] font-semibold text-paper ring-1 ring-gold/40 backdrop-blur-sm motion-reduce:animate-none">
+          <p className="mx-auto mt-3 flex animate-[hero-rise_0.9s_ease-out_2.6s_both] items-center gap-2 rounded-full bg-gold/10 px-4 py-2 text-[0.82rem] font-semibold text-paper ring-1 ring-gold/40 backdrop-blur-sm motion-reduce:animate-none">
             <MapPin aria-hidden="true" className="size-4 text-gold-soft" />
             Governador Valadares · desde {site.since}
           </p>
         </header>
 
-        {/* Faixa do barber pole: costura o hero com o resto da página. */}
-        <div className="pole h-1.5" aria-hidden="true" />
+        {/* Mastro de barbearia: costura o hero com o resto da página. */}
+        <div className="pole h-3.5" aria-hidden="true" />
 
         <div className="px-5 pt-5">
           <dl className="grid grid-cols-3 divide-x divide-paper/10 border-b border-paper/10 pb-4 text-center">
@@ -249,28 +238,125 @@ export default function Links() {
           </a>
         </div>
 
+        {/*
+          Catálogo de serviços: o botão abre uma gaveta com os preços da agenda (Popover API nativa, sem JS).
+          Fecha pelo X, tocando fora ou no Esc.
+        */}
+        <div className="px-5 pt-2">
+          <button
+            type="button"
+            popoverTarget="catalogo"
+            className={`${row} w-full text-left`}
+          >
+            <span className="flex-1">
+              <span className="block text-[1rem] font-semibold text-paper">Serviços e preços</span>
+              <span className="mt-0.5 block text-[0.82rem] text-mute">
+                Corte {precoDe("Corte")} · Barba {precoDe("Barba")} · Corte + barba {precoDe("Combo Supremo")}
+              </span>
+            </span>
+            <span className={rowIcon}>
+              <ReceiptText className="size-[18px]" aria-hidden="true" />
+            </span>
+          </button>
+        </div>
+
+        <div
+          id="catalogo"
+          popover="auto"
+          aria-labelledby="catalogo-t"
+          className="catalogo inset-x-0 top-auto bottom-0 mx-auto mb-0 max-h-[88svh] w-full max-w-[480px] overflow-y-auto overscroll-contain rounded-t-[28px] bg-ink-2 p-0 text-paper ring-1 ring-gold/30 backdrop:bg-ink/75 backdrop:backdrop-blur-sm"
+        >
+          <div className="sticky top-0 z-10 flex items-center justify-between bg-ink-2/95 px-5 pt-5 pb-4 backdrop-blur-md">
+            <div>
+              <p className={label}>Catálogo</p>
+              <h2 id="catalogo-t" className="mt-1.5 font-display text-[1.6rem] leading-none text-paper">
+                Serviços e preços
+              </h2>
+            </div>
+            <button
+              type="button"
+              popoverTarget="catalogo"
+              popoverTargetAction="hide"
+              className="flex size-10 items-center justify-center rounded-full bg-paper/10 text-paper ring-1 ring-paper/15"
+            >
+              <X className="size-5" aria-hidden="true" />
+              <span className="sr-only">Fechar</span>
+            </button>
+          </div>
+
+          <div className="px-5 pb-4">
+            {catalogo.map(({ grupo, itens }) => (
+              <section key={grupo} className="pt-4">
+                <h3 className="flex items-center gap-3 text-[0.66rem] font-bold tracking-[0.24em] text-gold-soft uppercase">
+                  {grupo}
+                  <span className="h-px flex-1 bg-gold/25" aria-hidden="true" />
+                </h3>
+                <ul className="mt-1">
+                  {itens.map((it) => (
+                    <li key={it.nome} className="border-b border-paper/[0.06] py-3 text-[0.95rem]">
+                      <div className="flex items-baseline gap-2">
+                        <span className="font-medium">{it.nome}</span>
+                        {it.emAlta && (
+                          <span className="inline-flex items-center gap-1 self-center rounded-full bg-gold/15 px-2 py-0.5 text-[0.6rem] font-bold tracking-[0.12em] text-gold-soft uppercase ring-1 ring-gold/30">
+                            <Flame className="size-3" aria-hidden="true" />
+                            Em alta
+                          </span>
+                        )}
+                        <span className="flex-1 translate-y-[-0.2em] border-b border-dotted border-paper/15" aria-hidden="true" />
+                        <span className="text-right whitespace-nowrap">
+                          {it.aPartir && <span className="mr-1 text-[0.72rem] text-mute">a partir de</span>}
+                          <span className="font-semibold text-gold-soft">{brl(it.preco)}</span>
+                        </span>
+                      </div>
+                      {it.desc && <p className="mt-0.5 text-[0.78rem] text-mute">{it.desc}</p>}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))}
+            <p className="pt-4 text-[0.75rem] leading-relaxed text-mute">
+              Preços da agenda online. Nos serviços &quot;a partir de&quot;, o valor final depende do comprimento e do volume
+              do cabelo.
+            </p>
+          </div>
+
+          <div className="sticky bottom-0 bg-gradient-to-t from-ink-2 from-60% to-transparent px-5 pt-6 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
+            <a
+              href={AGENDA_URL}
+              {...ext}
+              className="flex h-[52px] items-center justify-center gap-2.5 rounded-full bg-gold text-[0.95rem] font-bold text-ink transition-colors hover:bg-gold-soft active:scale-[0.97]"
+            >
+              <CalendarCheck className="size-[18px]" aria-hidden="true" />
+              Escolher e agendar
+              <ChevronRight className="size-4" aria-hidden="true" />
+              {NEW_TAB}
+            </a>
+          </div>
+        </div>
+
         <section aria-labelledby="servicos-t" className="px-5 pt-10">
           <h2 id="servicos-t" className={`reveal ${label}`}>
             O que você precisa
           </h2>
-          {/* Um card por serviço. Cortar hoje (o mais urgente) ocupa a linha inteira e vem em dourado. */}
+          {/* Um card por serviço. Os planos ocupam a linha inteira e vêm em dourado; o último ímpar também fecha a linha. */}
           <ul className="mt-4 grid grid-cols-2 gap-2">
             {servicos.map((sv, i) => {
               const destaque = i === 0;
+              const fechaLinha = i === servicos.length - 1 && servicos.length % 2 === 0;
               const Icon = sv.icon;
               return (
-                <li key={sv.titulo} className={`reveal ${destaque ? "col-span-2" : ""}`}>
+                <li key={sv.titulo} className={`reveal ${destaque || fechaLinha ? "col-span-2" : ""}`}>
                   <a
-                    href={sv.href}
+                    href={whatsappUrl(sv.msg)}
                     {...ext}
                     className={`group relative flex h-full flex-col overflow-hidden rounded-[22px] p-4 ring-1 transition-[box-shadow,scale] duration-300 active:scale-[0.98] ${
                       destaque
                         ? "min-h-[170px] bg-[linear-gradient(150deg,#e5cc8a,#c9a24d_55%,#8c6a26)] text-ink ring-gold-soft/60"
-                        : "min-h-[190px] bg-[radial-gradient(ellipse_at_100%_0%,rgb(201_162_77/0.14),transparent_60%)] bg-ink-3 text-paper ring-paper/[0.07] hover:ring-gold/50"
+                        : `${fechaLinha ? "min-h-[150px]" : "min-h-[190px]"} bg-[radial-gradient(ellipse_at_100%_0%,rgb(201_162_77/0.14),transparent_60%)] bg-ink-3 text-paper ring-paper/[0.07] hover:ring-gold/50`
                     }`}
                   >
                     {destaque && (
-                      <Scissors
+                      <Ticket
                         aria-hidden="true"
                         className="pointer-events-none absolute -right-6 -bottom-8 size-40 rotate-[-20deg] text-ink/10"
                         strokeWidth={1.25}
@@ -297,15 +383,7 @@ export default function Links() {
                       }`}
                     >
                       <span className="inline-flex items-center gap-2">
-                        {sv.whats ? (
-                          canPrefillWhatsapp ? (
-                            <WhatsappIcon className="size-4 text-gold-soft" />
-                          ) : (
-                            <InstagramIcon className="size-4 text-gold-soft" />
-                          )
-                        ) : (
-                          <CalendarCheck className="size-4" aria-hidden="true" />
-                        )}
+                        <WhatsappIcon className={`size-4 ${destaque ? "" : "text-gold-soft"}`} />
                         {sv.acao}
                       </span>
                       <ArrowUpRight
@@ -319,11 +397,6 @@ export default function Links() {
               );
             })}
           </ul>
-          <p className="mt-3 text-[0.78rem] leading-relaxed text-mute">
-            {canPrefillWhatsapp
-              ? "A mensagem já vai escrita. É só enviar."
-              : "Os atalhos abrem o nosso Direct no Instagram."}
-          </p>
         </section>
 
         {/*

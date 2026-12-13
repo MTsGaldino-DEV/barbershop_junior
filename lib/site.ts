@@ -6,15 +6,12 @@ export const site = {
   instagram: {
     handle: "@barbershop_juniorr",
     url: "https://www.instagram.com/barbershop_juniorr/",
-    // Abre direto a conversa no Direct (usado enquanto não houver número de WhatsApp).
-    dm: "https://ig.me/m/barbershop_juniorr",
   },
   // Agenda online (funil da Cashbarber: apresentação, conta, serviço, barbeiro e horário).
   agenda: "https://cashbarber.com.br/Barbershopjunior",
   whatsapp: {
-    // TODO: número do WhatsApp da barbearia, só dígitos com 55 e DDD (ex.: 5533999999999).
-    // Com ele preenchido, os cards passam a abrir o WhatsApp com a mensagem já escrita.
-    number: "",
+    // (33) 9849-3579, só dígitos com 55 e DDD.
+    number: "553398493579",
   },
   address: {
     street: "Rua da Mica, 25",
@@ -31,11 +28,7 @@ export const mapsQuery = encodeURIComponent(
   `${site.address.street}, ${site.address.district}, ${site.address.city} - ${site.address.state}`,
 );
 
-export const canPrefillWhatsapp = site.whatsapp.number !== "";
-
-/** WhatsApp com a mensagem pronta; sem número configurado, abre o Direct do Instagram. */
+/** WhatsApp da barbearia com a mensagem já escrita. */
 export function whatsappUrl(text: string) {
-  return canPrefillWhatsapp
-    ? `https://wa.me/${site.whatsapp.number}?text=${encodeURIComponent(text)}`
-    : site.instagram.dm;
+  return `https://wa.me/${site.whatsapp.number}?text=${encodeURIComponent(text)}`;
 }

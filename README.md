@@ -8,9 +8,8 @@ Link da bio do Instagram [@barbershop_juniorr](https://www.instagram.com/barbers
 
 ## Pendências
 
-- Número do WhatsApp em `lib/site.ts` (sem ele, os atalhos abrem o Direct do Instagram).
 - Logo oficial (selo dourado) no lugar da marca em texto.
-- Confirmar com o Junior as dicas do cartão "Corte sempre em dia" e se os planos mensais estão ativos.
+- Confirmar com o Junior as dicas do cartão "Corte sempre em dia" e os benefícios dos planos mensais.
 
 ```bash
 npm install
