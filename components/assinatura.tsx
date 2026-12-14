@@ -41,7 +41,7 @@ const TRACOS: number[][] = [
 ];
 
 const INICIO = 0.3; // s
-const VELOCIDADE = 420; // unidades do viewBox por segundo, caneta no papel
+const VELOCIDADE = 520; // unidades do viewBox por segundo, caneta no papel
 const NO_AR = 2; // caneta no ar anda esse tanto mais rápido
 const LEVANTA = 0.05; // s mínimos de cada levantada
 
