@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { Mrs_Saint_Delafield } from "next/font/google";
 import Image from "next/image";
 import { ArrowUpRight, CalendarCheck, ChevronRight, Crown, Flame, MapPin, ReceiptText, Scissors, Sparkles, Ticket, X } from "lucide-react";
+import { Assinatura } from "@/components/assinatura";
 import { HeroVideo } from "@/components/hero-video";
 import { InstagramIcon, WhatsappIcon } from "@/components/icons";
 import heroPoster from "@/public/images/junior-hero-poster.webp";
@@ -174,10 +175,9 @@ export default function Links() {
             <span className="sr-only">Instagram {site.instagram.handle} (abre em nova aba)</span>
           </a>
 
-          <h1
-            className={`${signature.className} signature text-center text-[clamp(4.2rem,22vw,5.6rem)] leading-[0.9] font-normal text-paper`}
-          >
-            <span className="sr-only">Barbershop </span>Junior
+          <h1 className="leading-none">
+            <span className="sr-only">Barbershop Junior</span>
+            <Assinatura className={`${signature.className} mx-auto block w-[min(80vw,340px)]`} />
           </h1>
           <p className="mt-1 animate-[hero-rise_0.9s_ease-out_2.4s_both] text-center text-[0.7rem] font-semibold tracking-[0.3em] text-gold-soft uppercase motion-reduce:animate-none">
             Barbearia · cortes personalizados

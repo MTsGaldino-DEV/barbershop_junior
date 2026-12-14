@@ -53,23 +53,41 @@
   }
 }
 
-/* O nome aparece como assinatura (a mesma do "Junior" bordado na capa), escrito da esquerda para a direita. */
+/*
+  O nome no hero é escrito à mão na abertura (components/assinatura.tsx). A caneta é uma máscara SVG: cada traço
+  corre do início ao fim no seu tempo; no fim a tinta inteira entra por cima para fechar frestas.
+  Sem animação (prefers-reduced-motion), o nome aparece pronto.
+*/
 .signature {
-  padding: 0.1em 0.2em;
-  text-shadow: 0 2px 22px rgb(11 10 9 / 0.7);
-  animation: sign 3.2s cubic-bezier(0.45, 0, 0.25, 1) 0.4s both;
+  filter: drop-shadow(0 2px 14px rgb(11 10 9 / 0.75));
 }
-@keyframes sign {
-  from {
-    clip-path: inset(0 100% 0 0);
+.signature text {
+  fill: var(--color-paper);
+}
+.signature .pena path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .signature .pena path {
+    stroke-dashoffset: 1;
+    animation-name: pena;
+    animation-timing-function: linear;
+    animation-fill-mode: forwards;
   }
+  .signature .tinta-final {
+    opacity: 0;
+    animation: tinta-final 0.3s ease-out forwards;
+  }
+}
+@keyframes pena {
   to {
-    clip-path: inset(0 0 0 0);
+    stroke-dashoffset: 0;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .signature {
-    animation: none;
+@keyframes tinta-final {
+  to {
+    opacity: 1;
   }
 }
 
