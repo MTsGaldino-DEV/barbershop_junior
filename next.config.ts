@@ -1,12 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  cacheComponents: true,
-  partialPrefetching: true,
-  // O projeto é só o link da bio: a raiz leva para /links.
-  redirects() {
-    return [{ source: "/", destination: "/links", permanent: false }];
-  },
+  // Export estático: gera a pasta `out/` para hospedagem comum (cPanel/HostGator).
+  output: "export",
+  images: { unoptimized: true },
+  trailingSlash: true,
   turbopack: {
     rules: {
       "*.css": {
